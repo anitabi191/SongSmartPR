@@ -1,0 +1,8 @@
+groq
+gTTS
+SpeechRecognition
+opencv-python
+Pillow
+pygame
+PyAudio
+pyinstaller

@@ -1,0 +1,304 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ROBLOX HUB — เว็บแนะนำแมพ & โชว์เคสเกม</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Kanit:wght@400;500;600;700&family=Noto+Sans+Thai:wght@400;500;600;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <!-- Header -->
+  <header class="topbar">
+    <div class="container topbar-inner">
+      <a href="#top" class="brand">
+        <span class="brand-logo" aria-hidden="true">
+          <span></span>
+        </span>
+        <span class="brand-copy">
+          <strong id="siteTitleHeader">ROBLOX HUB</strong>
+          <small>แนะนำแมพ & โชว์เคสเกม</small>
+        </span>
+      </a>
+
+      <div class="search-wrap">
+        <span class="search-icon" aria-hidden="true">🔍</span>
+        <input id="searchInput" type="search" placeholder="ค้นหาชื่อแมพ, ผู้สร้าง, หรือแนวเกม..." aria-label="ค้นหาแมพ" />
+      </div>
+
+      <div class="topbar-actions">
+        <button id="editProfileBtn" class="btn btn-ghost btn-sm" type="button">⚙ ตั้งค่าเว็บ</button>
+        <button id="addMapBtn" class="btn btn-primary btn-sm" type="button">+ เพิ่มแมพใหม่</button>
+      </div>
+    </div>
+  </header>
+
+  <main id="top">
+    <!-- Hero Showcase -->
+    <section class="hero container">
+      <div class="hero-card">
+        <div class="hero-content">
+          <span class="hero-badge">✦ MY ROBLOX SHOWCASE</span>
+          <h1 id="heroTitle">รวมแมพ Roblox น่าเล่นของฉัน</h1>
+          <p id="heroSubtitle">
+            อัปโหลดรูปหน้าปก ใส่ลิงก์เข้าเล่น และเขียนรายละเอียดแมพที่คุณสร้างหรืออยากแนะนำ
+            ข้อมูลทั้งหมดจะบันทึกอัตโนมัติในเบราว์เซอร์ของคุณ
+          </p>
+          <div class="hero-actions">
+            <button id="heroAddBtn" class="btn btn-play btn-lg" type="button">+ เพิ่มแมพแรกของคุณ</button>
+            <a href="#catalog" class="btn btn-ghost btn-lg">ดูรายการแมพทั้งหมด</a>
+          </div>
+        </div>
+
+        <div class="hero-stats">
+          <div class="stat-box">
+            <strong id="statTotalMaps">0</strong>
+            <span>แมพทั้งหมด</span>
+          </div>
+          <div class="stat-box">
+            <strong id="statGenres">0</strong>
+            <span>แนวเกม</span>
+          </div>
+          <div class="stat-box">
+            <strong id="statLikes">0</strong>
+            <span>ถูกใจรวม</span>
+          </div>
+          <div class="stat-box">
+            <strong id="statUpdated">ล่าสุด</strong>
+            <span>อัปเดตข้อมูล</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Featured Map Banner -->
+    <section id="featuredSection" class="container section-tight hidden">
+      <div class="section-head">
+        <h2>⭐ แมพแนะนำเด่น</h2>
+      </div>
+      <div id="featuredCard" class="featured-card"></div>
+    </section>
+
+    <!-- Catalog -->
+    <section id="catalog" class="container section">
+      <div class="section-head">
+        <div>
+          <h2>รายการแมพ Roblox</h2>
+          <p id="resultCount" class="muted">แสดง 0 แมพ</p>
+        </div>
+        <div class="catalog-tools">
+          <select id="sortSelect" class="select-input" aria-label="เรียงลำดับ">
+            <option value="newest">เรียงตาม: ล่าสุด</option>
+            <option value="likes">เรียงตาม: ยอดถูกใจ</option>
+            <option value="players">เรียงตาม: คนเล่นเยอะสุด</option>
+            <option value="name">เรียงตาม: ชื่อ A-Z</option>
+          </select>
+          <button id="exportBtn" class="btn btn-ghost btn-sm" type="button" title="ส่งออกไฟล์ข้อมูล JSON">⬇ สำรองข้อมูล</button>
+          <label class="btn btn-ghost btn-sm file-btn" title="นำเข้าไฟล์ข้อมูล JSON">
+            ⬆ นำเข้า
+            <input id="importInput" type="file" accept="application/json" hidden />
+          </label>
+        </div>
+      </div>
+
+      <div id="genreFilters" class="genre-pills" role="tablist" aria-label="กรองตามแนวเกม"></div>
+
+      <div id="mapGrid" class="map-grid"></div>
+
+      <div id="emptyState" class="empty-state hidden">
+        <div class="empty-icon">🎮</div>
+        <h3>ไม่พบแมพที่ตรงกับการค้นหา</h3>
+        <p>ลองเปลี่ยนคำค้นหา เลือกแนวเกมทั้งหมด หรือเพิ่มแมพใหม่ได้เลย</p>
+        <button id="emptyAddBtn" class="btn btn-primary" type="button">+ เพิ่มแมพใหม่</button>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer -->
+  <footer class="footer">
+    <div class="container footer-inner">
+      <span id="footerCopy">ROBLOX HUB — เว็บไซต์แนะนำแมพและโชว์เคสเกม Roblox</span>
+      <span>ข้อมูลบันทึกไว้ในเครื่อง (localStorage) · กด "สำรองข้อมูล" เพื่อเก็บไฟล์ JSON</span>
+    </div>
+  </footer>
+
+  <!-- Map Detail Modal -->
+  <div id="detailModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="detailTitle">
+    <div class="modal-backdrop" data-close="detailModal"></div>
+    <div class="modal-card modal-lg">
+      <button class="modal-close" type="button" data-close="detailModal" aria-label="ปิด">✕</button>
+      <div class="detail-media">
+        <img id="detailImg" src="" alt="ภาพหน้าปกแมพ" />
+        <span id="detailBadge" class="card-badge hidden"></span>
+      </div>
+      <div class="detail-body">
+        <div class="detail-head">
+          <div>
+            <span id="detailGenre" class="genre-tag">Obby</span>
+            <h2 id="detailTitle">ชื่อแมพ</h2>
+            <p class="detail-creator">สร้างโดย <strong id="detailCreator">Creator</strong></p>
+          </div>
+          <button id="detailLikeBtn" class="like-pill" type="button">
+            ♥ <span id="detailLikeCount">0</span>
+          </button>
+        </div>
+
+        <p id="detailDesc" class="detail-desc"></p>
+
+        <div class="detail-meta">
+          <div><small>ผู้เล่นออนไลน์</small><strong id="detailPlayers">-</strong></div>
+          <div><small>คะแนนรีวิว</small><strong id="detailRating">-</strong></div>
+          <div><small>โค้ด/แท็ก</small><strong id="detailCode">-</strong></div>
+        </div>
+
+        <div class="detail-actions">
+          <a id="detailPlayLink" href="#" target="_blank" rel="noopener noreferrer" class="btn btn-play btn-lg">
+            ▶ เข้าเล่นบน Roblox
+          </a>
+          <button id="detailCopyBtn" class="btn btn-ghost" type="button">📋 คัดลอกลิงก์</button>
+          <button id="detailEditBtn" class="btn btn-ghost" type="button">✎ แก้ไข</button>
+          <button id="detailDeleteBtn" class="btn btn-danger" type="button">🗑 ลบ</button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Add / Edit Map Modal -->
+  <div id="formModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="formTitle">
+    <div class="modal-backdrop" data-close="formModal"></div>
+    <div class="modal-card modal-md">
+      <button class="modal-close" type="button" data-close="formModal" aria-label="ปิด">✕</button>
+      <div class="modal-head">
+        <h2 id="formTitle">เพิ่มแมพ Roblox ใหม่</h2>
+        <p class="muted">กรอกข้อมูลแมพและใส่รูปหน้าปกได้ทั้งอัปโหลดไฟล์หรือวางลิงก์รูป</p>
+      </div>
+
+      <form id="mapForm" class="form-grid">
+        <input type="hidden" id="mapId" />
+
+        <label class="field span-2">
+          <span>ชื่อแมพ *</span>
+          <input id="fTitle" type="text" required maxlength="80" placeholder="เช่น Mega Tower Obby" />
+        </label>
+
+        <label class="field">
+          <span>ผู้สร้าง (Creator) *</span>
+          <input id="fCreator" type="text" required maxlength="40" placeholder="เช่น @YourRobloxName" />
+        </label>
+
+        <label class="field">
+          <span>แนวเกม (Genre)</span>
+          <select id="fGenre">
+            <option value="Obby">Obby</option>
+            <option value="Simulator">Simulator</option>
+            <option value="Tycoon">Tycoon</option>
+            <option value="Horror">Horror</option>
+            <option value="Fighting">Fighting</option>
+            <option value="RPG">RPG</option>
+            <option value="Roleplay">Roleplay</option>
+            <option value="Minigame">Minigame</option>
+          </select>
+        </label>
+
+        <label class="field span-2">
+          <span>ลิงก์เข้าเล่น Roblox *</span>
+          <input id="fUrl" type="url" required placeholder="https://www.roblox.com/games/..." />
+        </label>
+
+        <label class="field span-2">
+          <span>รายละเอียดแมพ *</span>
+          <textarea id="fDesc" rows="3" required maxlength="600" placeholder="เล่าจุดเด่น ระบบเกม วิธีเล่น หรืออัปเดตล่าสุด..."></textarea>
+        </label>
+
+        <label class="field">
+          <span>ป้ายกำกับ (ไม่บังคับ)</span>
+          <select id="fBadge">
+            <option value="">ไม่มี</option>
+            <option value="แนะนำ">แนะนำ</option>
+            <option value="ใหม่">ใหม่</option>
+            <option value="ยอดนิยม">ยอดนิยม</option>
+            <option value="อัปเดต">อัปเดต</option>
+          </select>
+        </label>
+
+        <label class="field">
+          <span>โค้ด / แท็กเสริม (ไม่บังคับ)</span>
+          <input id="fCode" type="text" maxlength="30" placeholder="เช่น NEW2026" />
+        </label>
+
+        <label class="field">
+          <span>จำนวนผู้เล่น (โดยประมาณ)</span>
+          <input id="fPlayers" type="number" min="0" value="0" />
+        </label>
+
+        <label class="field">
+          <span>ยอดถูกใจเริ่มต้น</span>
+          <input id="fLikes" type="number" min="0" value="0" />
+        </label>
+
+        <div class="field span-2">
+          <span>รูปหน้าปกแมพ (วางลิงก์รูป หรือ อัปโหลดจากเครื่อง)</span>
+          <div class="img-input-row">
+            <input id="fImageUrl" type="text" placeholder="https://... หรือเว้นว่างเพื่อใช้ภาพปกอัตโนมัติ" />
+            <label class="btn btn-ghost btn-sm file-btn">
+              📁 อัปโหลดรูป
+              <input id="fImageFile" type="file" accept="image/*" hidden />
+            </label>
+          </div>
+          <div id="imagePreviewWrap" class="image-preview hidden">
+            <img id="imagePreview" src="" alt="ตัวอย่างหน้าปก" />
+            <button id="clearImageBtn" type="button" class="btn btn-ghost btn-sm">ลบรูปที่เลือก</button>
+          </div>
+        </div>
+
+        <label class="checkbox-row span-2">
+          <input id="fFeatured" type="checkbox" />
+          <span>ตั้งเป็น "แมพแนะนำเด่น" ด้านบนหน้าเว็บ</span>
+        </label>
+
+        <div class="form-actions span-2">
+          <button type="button" class="btn btn-ghost" data-close="formModal">ยกเลิก</button>
+          <button type="submit" class="btn btn-primary">💾 บันทึกแมพ</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Site Profile Modal -->
+  <div id="profileModal" class="modal hidden" role="dialog" aria-modal="true" aria-labelledby="profileModalTitle">
+    <div class="modal-backdrop" data-close="profileModal"></div>
+    <div class="modal-card modal-sm">
+      <button class="modal-close" type="button" data-close="profileModal" aria-label="ปิด">✕</button>
+      <div class="modal-head">
+        <h2 id="profileModalTitle">ตั้งค่าหัวข้อเว็บไซต์</h2>
+        <p class="muted">ปรับชื่อเว็บและคำแนะนำให้เป็นสไตล์ของคุณ</p>
+      </div>
+      <form id="profileForm" class="form-grid single-col">
+        <label class="field">
+          <span>ชื่อเว็บไซต์</span>
+          <input id="pSiteName" type="text" maxlength="32" required />
+        </label>
+        <label class="field">
+          <span>หัวข้อหน้าแรก (Hero Title)</span>
+          <input id="pHeroTitle" type="text" maxlength="60" required />
+        </label>
+        <label class="field">
+          <span>คำอธิบายสั้น ๆ</span>
+          <textarea id="pHeroSub" rows="3" maxlength="220" required></textarea>
+        </label>
+        <div class="form-actions">
+          <button id="resetDemoBtn" type="button" class="btn btn-ghost">รีเซ็ตตัวอย่าง</button>
+          <button type="submit" class="btn btn-primary">บันทึก</button>
+        </div>
+      </form>
+    </div>
+  </div>
+
+  <!-- Toast -->
+  <div id="toast" class="toast hidden" role="status" aria-live="polite"></div>
+
+  <script src="app.js"></script>
+</body>
+</html>
